@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Areas — Layout Previews | Bolour Law</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="practice-preview.css">
+</head>
+<body>
+
+<header class="preview-bar">
+  <div class="wrap">
+    <div>
+      <strong>Practice Areas</strong>
+      <span> · Layout previews</span>
+    </div>
+    <nav class="preview-nav" aria-label="Jump to layout">
+      <a href="#current" class="active">A Current</a>
+      <a href="#split">B Split</a>
+      <a href="#pathways">C Pathways</a>
+      <a href="#bento">D Bento</a>
+      <a href="#tabs">E Tabs</a>
+      <a href="#accordion">F Accordion</a>
+      <a href="#carousel">G Carousel</a>
+    </nav>
+  </div>
+</header>
+
+<!-- A: CURRENT -->
+<div class="preview-block" id="current">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>A — Current (numbered list)</h2>
+      <p>Hover each row to reveal description. ~1,600px tall with all eight items expanded on hover.</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Comprehensive <em>family law</em> representation.</h2>
+        <p>Whatever stage you are facing, we provide focused counsel tailored to your circumstances and goals.</p>
+      </div>
+      <div class="practice-list">
+        <a class="practice-item expandable" href="practice-areas.html#divorce">
+          <span class="num">01</span><h3>Dissolution of Marriage</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Guiding you through every phase of divorce with clarity, strategy, and protection of your interests.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#support">
+          <span class="num">02</span><h3>Spousal &amp; Child Support</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Establishing fair, accurate support orders grounded in a careful review of finances.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#property">
+          <span class="num">03</span><h3>Property Division</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Navigating the division of complex assets and community property with precision.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#custody">
+          <span class="num">04</span><h3>Child Custody</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Advocating for parenting arrangements that protect your children and your bond with them.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#modifications">
+          <span class="num">05</span><h3>Support &amp; Custody Modifications</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Post-judgment changes to support and custody as your circumstances evolve.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#partnerships">
+          <span class="num">06</span><h3>Domestic Partnerships</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Representation in the formation and dissolution of domestic partnerships.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#parentage">
+          <span class="num">07</span><h3>Parentage</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Establishing legal parentage and the rights and responsibilities that follow.</p>
+        </a>
+        <a class="practice-item expandable" href="practice-areas.html#dvro">
+          <span class="num">08</span><h3>Domestic Violence Restraining Orders</h3><span class="pa-go">→</span>
+          <p class="pa-desc">Acting swiftly to protect your safety and the safety of those you love.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- B: SPLIT -->
+<div class="preview-block" id="split">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>B — Sticky index + detail panel</h2>
+      <p>Click a practice area on the left; detail updates on the right. Much shorter scroll.</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Comprehensive <em>family law</em> representation.</h2>
+        <p>Whatever stage you are facing, we provide focused counsel tailored to your circumstances and goals.</p>
+      </div>
+      <div class="pa-split" data-demo="split">
+        <div class="pa-split-nav" role="tablist" aria-label="Practice areas"></div>
+        <div class="pa-split-detail" role="tabpanel">
+          <span class="num-lg">01</span>
+          <h3>Dissolution of Marriage</h3>
+          <p>Guiding you through every phase of divorce with clarity, strategy, and protection of your interests.</p>
+          <a class="btn btn-ghost" href="practice-areas.html#divorce">Learn more <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- C: PATHWAYS -->
+<div class="preview-block" id="pathways">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>C — Situation pathways + filtered list</h2>
+      <p>Click a pathway card to filter matching practice areas below. Try “I need protection now.”</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Where are you in <em>your journey?</em></h2>
+        <p>Select what best describes your situation — we’ll show the areas most relevant to you.</p>
+      </div>
+      <div class="path-grid">
+        <button type="button" class="path-card is-active" data-path="separation">
+          <span class="path-icon">I</span>
+          <h3>Considering separation</h3>
+          <p>Divorce, property, support, or partnership matters.</p>
+        </button>
+        <button type="button" class="path-card" data-path="children">
+          <span class="path-icon">II</span>
+          <h3>Questions about children</h3>
+          <p>Custody, parentage, and parenting arrangements.</p>
+        </button>
+        <button type="button" class="path-card" data-path="financial">
+          <span class="path-icon">III</span>
+          <h3>Financial or property issues</h3>
+          <p>Support, assets, and post-judgment changes.</p>
+        </button>
+        <button type="button" class="path-card is-urgent" data-path="safety">
+          <span class="path-icon">IV</span>
+          <h3>I need protection now</h3>
+          <p>Domestic violence restraining orders — urgent help.</p>
+        </button>
+      </div>
+      <div class="path-compact">
+        <a href="practice-areas.html#divorce" data-path-item="divorce"><span class="num">01</span> Dissolution of Marriage <span class="go">→</span></a>
+        <a href="practice-areas.html#support" data-path-item="support"><span class="num">02</span> Spousal &amp; Child Support <span class="go">→</span></a>
+        <a href="practice-areas.html#property" data-path-item="property"><span class="num">03</span> Property Division <span class="go">→</span></a>
+        <a href="practice-areas.html#custody" data-path-item="custody"><span class="num">04</span> Child Custody <span class="go">→</span></a>
+        <a href="practice-areas.html#modifications" data-path-item="modifications"><span class="num">05</span> Modifications <span class="go">→</span></a>
+        <a href="practice-areas.html#partnerships" data-path-item="partnerships"><span class="num">06</span> Domestic Partnerships <span class="go">→</span></a>
+        <a href="practice-areas.html#parentage" data-path-item="parentage"><span class="num">07</span> Parentage <span class="go">→</span></a>
+        <a href="practice-areas.html#dvro" data-path-item="dvro"><span class="num">08</span> Restraining Orders <span class="go">→</span></a>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.88rem;color:var(--ink-faint)"><span data-path-note>Showing separation &amp; divorce · </span><a href="practice-areas.html" style="text-decoration:underline">View full practice areas page</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- D: BENTO -->
+<div class="preview-block" id="bento">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>D — Tiered bento grid</h2>
+      <p>Core matters larger; DVRO highlighted on pine. Visual hierarchy without hiding anything.</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Comprehensive <em>family law</em> representation.</h2>
+        <p>Whatever stage you are facing, we provide focused counsel tailored to your circumstances and goals.</p>
+      </div>
+      <div class="bento">
+        <a class="bento-card featured" href="practice-areas.html#divorce">
+          <span class="pa-num">01</span>
+          <h3>Dissolution of Marriage</h3>
+          <p>Guiding you through every phase of divorce with clarity, strategy, and protection of your interests.</p>
+          <span class="link">Learn more →</span>
+        </a>
+        <a class="bento-card featured" href="practice-areas.html#custody">
+          <span class="pa-num">04</span>
+          <h3>Child Custody</h3>
+          <p>Advocating for parenting arrangements that protect your children and your bond with them.</p>
+          <span class="link">Learn more →</span>
+        </a>
+        <a class="bento-card standard" href="practice-areas.html#support">
+          <span class="pa-num">02</span>
+          <h3>Spousal &amp; Child Support</h3>
+          <p>Fair, accurate orders grounded in careful financial review.</p>
+          <span class="link">Learn more →</span>
+        </a>
+        <a class="bento-card standard" href="practice-areas.html#property">
+          <span class="pa-num">03</span>
+          <h3>Property Division</h3>
+          <p>Complex assets and community property, handled with precision.</p>
+          <span class="link">Learn more →</span>
+        </a>
+        <a class="bento-card compact" href="practice-areas.html#modifications">
+          <span class="pa-num">05</span>
+          <h3>Modifications</h3>
+          <p>Post-judgment changes as life evolves.</p>
+        </a>
+        <a class="bento-card compact" href="practice-areas.html#partnerships">
+          <span class="pa-num">06</span>
+          <h3>Domestic Partnerships</h3>
+          <p>Formation and dissolution.</p>
+        </a>
+        <a class="bento-card compact" href="practice-areas.html#parentage">
+          <span class="pa-num">07</span>
+          <h3>Parentage</h3>
+          <p>Rights and responsibilities established.</p>
+        </a>
+        <a class="bento-card compact urgent" href="practice-areas.html#dvro">
+          <span class="pa-num">08</span>
+          <h3>Restraining Orders</h3>
+          <p>Swift protection when safety is at risk.</p>
+          <span class="link">Urgent help →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- E: TABS -->
+<div class="preview-block" id="tabs">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>E — Grouped tabs</h2>
+      <p>Four themes, two areas each. Descriptions always visible — no hover required.</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Comprehensive <em>family law</em> representation.</h2>
+        <p>Browse by the type of matter you’re facing.</p>
+      </div>
+      <div class="pa-tabs" data-tab-group>
+        <div class="pa-tab-list" role="tablist">
+          <button type="button" class="pa-tab is-active" data-tab="sep" role="tab">Separation &amp; Divorce</button>
+          <button type="button" class="pa-tab" data-tab="kids" role="tab">Children &amp; Parenting</button>
+          <button type="button" class="pa-tab" data-tab="money" role="tab">Finances &amp; Property</button>
+          <button type="button" class="pa-tab" data-tab="rights" role="tab">Safety &amp; Rights</button>
+        </div>
+        <div class="pa-tab-panel is-active" data-tab-panel="sep" role="tabpanel">
+          <div class="pa-tab-item">
+            <span class="num">01</span>
+            <h3>Dissolution of Marriage</h3>
+            <p>Guiding you through every phase of divorce with clarity, strategy, and protection of your interests.</p>
+            <a class="mini-link" href="practice-areas.html#divorce">Learn more →</a>
+          </div>
+          <div class="pa-tab-item">
+            <span class="num">06</span>
+            <h3>Domestic Partnerships</h3>
+            <p>Representation in the formation and dissolution of domestic partnerships.</p>
+            <a class="mini-link" href="practice-areas.html#partnerships">Learn more →</a>
+          </div>
+        </div>
+        <div class="pa-tab-panel" data-tab-panel="kids" role="tabpanel">
+          <div class="pa-tab-item">
+            <span class="num">04</span>
+            <h3>Child Custody</h3>
+            <p>Advocating for parenting arrangements that protect your children and your bond with them.</p>
+            <a class="mini-link" href="practice-areas.html#custody">Learn more →</a>
+          </div>
+          <div class="pa-tab-item">
+            <span class="num">07</span>
+            <h3>Parentage</h3>
+            <p>Establishing legal parentage and the rights and responsibilities that follow.</p>
+            <a class="mini-link" href="practice-areas.html#parentage">Learn more →</a>
+          </div>
+        </div>
+        <div class="pa-tab-panel" data-tab-panel="money" role="tabpanel">
+          <div class="pa-tab-item">
+            <span class="num">02</span>
+            <h3>Spousal &amp; Child Support</h3>
+            <p>Establishing fair, accurate support orders grounded in a careful review of finances.</p>
+            <a class="mini-link" href="practice-areas.html#support">Learn more →</a>
+          </div>
+          <div class="pa-tab-item">
+            <span class="num">03</span>
+            <h3>Property Division</h3>
+            <p>Navigating the division of complex assets and community property with precision.</p>
+            <a class="mini-link" href="practice-areas.html#property">Learn more →</a>
+          </div>
+        </div>
+        <div class="pa-tab-panel" data-tab-panel="rights" role="tabpanel">
+          <div class="pa-tab-item">
+            <span class="num">05</span>
+            <h3>Modifications</h3>
+            <p>Post-judgment changes to support and custody as your circumstances evolve.</p>
+            <a class="mini-link" href="practice-areas.html#modifications">Learn more →</a>
+          </div>
+          <div class="pa-tab-item">
+            <span class="num">08</span>
+            <h3>Domestic Violence Restraining Orders</h3>
+            <p>Acting swiftly to protect your safety and the safety of those you love.</p>
+            <a class="mini-link" href="practice-areas.html#dvro">Learn more →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- F: ACCORDION -->
+<div class="preview-block" id="accordion">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>F — Accordion (tap to expand)</h2>
+      <p>Mobile-friendly. One open at a time. First item open by default.</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Comprehensive <em>family law</em> representation.</h2>
+        <p>Whatever stage you are facing, we provide focused counsel tailored to your circumstances and goals.</p>
+      </div>
+      <div class="pa-accordion" data-accordion>
+        <div class="pa-acc-item is-open">
+          <button type="button" class="pa-acc-trigger" aria-expanded="true">
+            <span class="num">01</span><h3>Dissolution of Marriage</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Guiding you through every phase of divorce with clarity, strategy, and protection of your interests.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#divorce" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">02</span><h3>Spousal &amp; Child Support</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Establishing fair, accurate support orders grounded in a careful review of finances.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#support" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">03</span><h3>Property Division</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Navigating the division of complex assets and community property with precision.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#property" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">04</span><h3>Child Custody</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Advocating for parenting arrangements that protect your children and your bond with them.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#custody" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">05</span><h3>Support &amp; Custody Modifications</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Post-judgment changes to support and custody as your circumstances evolve.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#modifications" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">06</span><h3>Domestic Partnerships</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Representation in the formation and dissolution of domestic partnerships.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#partnerships" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">07</span><h3>Parentage</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Establishing legal parentage and the rights and responsibilities that follow.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#parentage" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+        <div class="pa-acc-item">
+          <button type="button" class="pa-acc-trigger" aria-expanded="false">
+            <span class="num">08</span><h3>Domestic Violence Restraining Orders</h3><span class="icon">+</span>
+          </button>
+          <div class="pa-acc-panel">
+            <div class="pa-acc-panel-inner">
+              <p>Acting swiftly to protect your safety and the safety of those you love.</p>
+              <a class="btn btn-ghost" href="practice-areas.html#dvro" style="padding:.7rem 1.2rem;font-size:.72rem">Learn more →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- G: CAROUSEL -->
+<div class="preview-block" id="carousel">
+  <div class="preview-label">
+    <div class="wrap">
+      <h2>G — Horizontal carousel</h2>
+      <p>Swipe or use arrows. Compact height, one area featured at a time.</p>
+    </div>
+  </div>
+  <section class="section soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Comprehensive <em>family law</em> representation.</h2>
+        <p>Whatever stage you are facing, we provide focused counsel tailored to your circumstances and goals.</p>
+      </div>
+      <div class="pa-carousel" data-carousel>
+        <div class="pa-carousel-track"></div>
+        <div class="pa-carousel-controls">
+          <div class="pa-carousel-dots"></div>
+          <div class="pa-carousel-arrows">
+            <button type="button" data-carousel-prev" aria-label="Previous">←</button>
+            <button type="button" data-carousel-next" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:1.5rem"><a href="practice-areas.html" class="btn btn-ghost">View all practice areas <span class="arr">→</span></a></p>
+    </div>
+  </section>
+</div>
+
+<footer style="padding:3rem 0;background:var(--pine);color:var(--cream-dim);text-align:center;font-size:.85rem">
+  <div class="wrap">
+    <p>Layout previews only · <a href="index.html" style="color:var(--brass-soft);text-decoration:underline">Back to homepage</a></p>
+  </div>
+</footer>
+
+<script src="practice-preview.js"></script>
+</body>
+</html>
