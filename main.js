@@ -1,5 +1,16 @@
 /* Bolour Law — shared interactions */
 (function(){
+  // Header shrink on scroll
+  var header = document.getElementById('header');
+  if(header){
+    var scrollThreshold = 48;
+    function updateHeader(){
+      header.classList.toggle('is-scrolled', window.scrollY > scrollThreshold);
+    }
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, {passive:true});
+  }
+
   // Mobile menu
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.querySelector('.mobile-menu');
@@ -107,7 +118,7 @@
     function startAutoplay(){
       if(reducedMotion || autoplayPaused) return;
       stopAutoplay();
-      autoplayTimer = setInterval(function(){ moveBy(1, false); }, 3000);
+      autoplayTimer = setInterval(function(){ moveBy(1, false); }, 5000);
     }
 
     function stopAutoplay(){
