@@ -829,7 +829,7 @@ a.review-card:hover{border-color:var(--brass-soft);box-shadow:var(--shadow);tran
 /* ---------- SEO & conversion ---------- */
 .skip-link{position:absolute;left:-9999px;top:auto;z-index:200}
 .skip-link:focus{left:1rem;top:1rem;background:var(--cream);color:var(--ink);padding:.75rem 1rem;border-radius:4px;outline:2px solid var(--pine)}
-.nav-phone{display:none}
+.nav-phone{display:none !important}
 .trust-bar{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.25rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .trust-bar span{display:inline-flex;align-items:center;gap:.5rem}
 .trust-bar span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--brass)}
@@ -865,13 +865,9 @@ a.review-card:hover{border-color:var(--brass-soft);box-shadow:var(--shadow);tran
 .blog-outline{max-width:800px}
 .blog-outline li{margin-bottom:1.5rem;color:var(--ink-soft)}
 .blog-outline strong{color:var(--ink);display:block;margin-bottom:.35rem}
-@media(max-width:1000px){
-  .nav-phone{display:inline-flex;margin-right:.5rem;padding:.65rem 1rem;font-size:.78rem}
-}
 @media(max-width:640px){
   .call-bar{display:block}
   body{padding-bottom:3.5rem}
-  .nav-phone{display:inline-flex}
 }
 
 @media(max-width:640px){
