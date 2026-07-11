@@ -1,7 +1,7 @@
 /* Bolour Law — shared interactions */
 (function(){
   // Formspree endpoint — replace YOUR_FORM_ID after creating account (see SEO-TODO.md)
-  var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  var FORM_ENDPOINT = 'https://formspree.io/f/mnjeadjq';
 
   // Header shrink on scroll
   var header = document.getElementById('header');
@@ -216,8 +216,18 @@
 
       if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
       if(error) error.classList.remove('show');
+      if(success) success.classList.remove('show');
 
       var data = new FormData(form);
+      var fn = form.querySelector('#fn');
+      var ln = form.querySelector('#ln');
+      var em = form.querySelector('#em');
+      if(fn && ln && fn.value.trim() && ln.value.trim()){
+        data.set('name', fn.value.trim() + ' ' + ln.value.trim());
+      }
+      if(em && em.value.trim()){
+        data.set('_replyto', em.value.trim());
+      }
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         body: data,
@@ -231,9 +241,11 @@
             throw new Error(body.error || 'Submission failed');
           });
         }
-      }).catch(function(){
+      }).catch(function(err){
         if(error){
-          error.textContent = 'Something went wrong. Please call (310) 853-8558 or email rebecca@bolourlaw.com.';
+          error.textContent = err && err.message
+            ? err.message
+            : 'Something went wrong. Please call (310) 853-8558 or email rebecca@bolourlaw.com.';
           error.classList.add('show');
         }
       }).finally(function(){
