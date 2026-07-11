@@ -14,6 +14,12 @@
   // Mobile menu
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.querySelector('.mobile-menu');
+  function closeMenu(){
+    if(!toggle || !menu) return;
+    toggle.classList.remove('open');
+    menu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
   if(toggle && menu){
     toggle.addEventListener('click', function(){
       toggle.classList.toggle('open');
@@ -21,11 +27,13 @@
       document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
     });
     menu.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){
-        toggle.classList.remove('open');
-        menu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      a.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+    });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 1000 && menu.classList.contains('open')) closeMenu();
     });
   }
 

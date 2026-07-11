@@ -207,14 +207,22 @@ h1,h2,h3,h4{
 .nav-toggle.open span:nth-child(2){opacity:0}
 .nav-toggle.open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
 
-.mobile-menu{position:fixed;inset:0;z-index:99;background:var(--pine);display:flex;flex-direction:column;
+.mobile-menu{position:fixed;inset:0;z-index:110;background:var(--pine);display:flex;flex-direction:column;
   justify-content:center;padding:0 40px;gap:.4rem;opacity:0;visibility:hidden;transform:translateY(-12px);
   transition:.5s var(--ease)}
 .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0)}
 .mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--cream);padding:.5rem 0;
   border-bottom:1px solid var(--line-cream)}
-.mobile-menu a:last-of-type{border:none}
-.mobile-menu .mm-cta{margin-top:1.6rem;align-self:flex-start}
+.mobile-menu a:last-of-type:not(.mm-cta){border:none}
+.mobile-menu .mm-cta{
+  margin-top:1.4rem;align-self:stretch;justify-content:center;
+  font-family:'Hanken Grotesk',sans-serif;font-size:.78rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;color:var(--brass-soft);
+  border:1.5px solid var(--brass-soft);border-radius:2px;
+  padding:1rem 1.5rem;
+}
+.mobile-menu .mm-cta:hover{background:rgba(251,243,223,.1);border-color:var(--cream);color:var(--cream)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;padding:14rem 0 6rem;overflow:hidden}
@@ -408,8 +416,8 @@ h1,h2,h3,h4{
   font-family:'Cormorant Garamond',serif;font-size:7rem;color:var(--brass-soft);font-weight:300;letter-spacing:.05em}
 .portrait-frame .pf-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:2.5rem}
 .portrait-frame .pf-logo img{width:min(76%,300px);height:auto;object-fit:contain;display:block}
-.portrait-frame--light .pf-logo{padding:.75rem .5rem 4.5rem}
-.portrait-frame--light .pf-logo img{width:100%;max-width:none;transform:scale(1.2);transform-origin:center center}
+.portrait-frame--light .pf-logo{padding:.5rem .35rem 4rem}
+.portrait-frame--light .pf-logo img{width:min(1200px, 175%);max-width:none;height:auto;transform:none;transform-origin:center center}
 .portrait-frame--photo{background:var(--bg-deep)}
 .portrait-frame .pf-photo{position:absolute;inset:0}
 .portrait-frame .pf-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
@@ -465,7 +473,7 @@ h1,h2,h3,h4{
 .contact-info .ci-item:first-child{padding-top:0}
 .contact-info h4{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);
   font-family:'Hanken Grotesk',sans-serif;font-weight:600;margin-bottom:.6rem}
-.contact-info .ci-item a,.contact-info .ci-item p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400}
+.contact-info .ci-item a,.contact-info .ci-item p{font-family:'Hanken Grotesk',sans-serif;font-size:1.05rem;color:var(--ink);font-weight:500;line-height:1.55}
 .contact-info .ci-item a:hover{color:var(--pine)}
 .social-row{display:flex;gap:1rem;margin-top:2rem}
 .social-row a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;
@@ -474,6 +482,7 @@ h1,h2,h3,h4{
 .social-row svg{width:18px;height:18px}
 
 .form-card{background:var(--bg);border:1px solid var(--line);padding:3rem;border-radius:4px;box-shadow:var(--shadow-soft)}
+.form-card h3{font-family:'Hanken Grotesk',sans-serif;font-size:1.6rem;font-weight:600;margin-bottom:.4rem;letter-spacing:.01em}
 .pine-section .form-card{background:var(--pine-700);border-color:var(--line-cream)}
 .field{margin-bottom:1.4rem}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
@@ -566,29 +575,95 @@ h1,h2,h3,h4{
   .nav-toggle{display:flex}
   .steps{grid-template-columns:1fr 1fr}
   .step:nth-child(2){border-right:none}
+  .cred-grid{grid-template-columns:1fr;gap:2rem}
+  .site-header{padding:1.35rem 0}
+  .brand-mark{width:64px;height:64px}
+  .site-header.is-scrolled .brand-mark{width:46px;height:46px}
+  .brand-name{font-size:1.45rem}
+  .site-header.is-scrolled .brand-name{font-size:1.2rem}
+  .section-head{margin-bottom:3rem}
+  .awards-ribbon-inner{gap:1.5rem}
 }
 @media(max-width:640px){
-  .split-media .sl-cert{width:120px;top:-12px;right:-8px}
+  .site-header{padding:1rem 0}
+  .site-header.is-scrolled{padding:.65rem 0}
+  .brand{gap:.65rem;min-width:0}
+  .brand-text{min-width:0}
+  .brand-mark{width:52px;height:52px}
+  .site-header.is-scrolled .brand-mark{width:40px;height:40px}
+  .brand-name{font-size:1.2rem;line-height:1.05}
+  .site-header.is-scrolled .brand-name{font-size:1.05rem}
+  .brand-sub{font-size:.56rem;letter-spacing:.18em}
+  .site-header.is-scrolled .brand-sub{font-size:.52rem}
+  .nav-inner{gap:.75rem}
+  .nav-toggle{padding:10px;margin-right:-4px;flex-shrink:0}
+  .mobile-menu{padding:0 22px}
+  .mobile-menu a{font-size:2rem}
+  .split-media .sl-cert{width:100px;top:-8px;right:-4px}
   .wrap{padding:0 22px}
   body{font-size:16px}
-  .hero{padding:11rem 0 4rem}
-  .hero-actions{flex-wrap:wrap}
-  .hero-actions .btn{white-space:normal;text-align:center}
-  .section{padding:4.5rem 0}
-  .page-hero{padding:10.5rem 0 3rem}
-  .hero-stats{padding:1.5rem 0}
-  .hero-stats-inner{grid-template-columns:1fr;gap:1rem}
+  .hero{padding:9.5rem 0 3.5rem}
+  .hero--centered{padding:9rem 0 3rem}
+  .hero--centered h1{font-size:clamp(2.35rem,10vw,3.1rem)}
+  .hero--centered .hero-lede{font-size:1rem;line-height:1.6}
+  .hero--centered .hero-lede br{display:none}
+  .hero-actions{flex-wrap:wrap;justify-content:center}
+  .hero-actions .btn{white-space:normal;text-align:center;flex:1 1 auto;min-width:min(100%,220px)}
+  .section{padding:4rem 0}
+  .section-head{margin-bottom:2.25rem}
+  .section-head h2{font-size:clamp(1.85rem,7vw,2.5rem)}
+  .section-head p{font-size:1rem}
+  .page-hero{padding:9rem 0 2.5rem}
+  .page-hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}
+  .page-hero p{font-size:1rem}
+  .hero-stats{padding:1.25rem 0}
+  .hero-stats-inner{grid-template-columns:1fr;gap:.85rem}
+  .hero-stats .fact span{font-size:.82rem}
+  .awards-ribbon{padding:2rem 0}
+  .awards-ribbon-inner{gap:1rem}
+  .awards-slot,.awards-slot img{width:140px;height:62px}
+  .split,.split.reverse{gap:2rem}
+  .split-media{overflow:hidden}
+  .split-body h2{font-size:clamp(1.75rem,7vw,2.35rem)}
+  .portrait-frame--light .pf-logo{padding:.35rem .25rem 3.25rem}
+  .portrait-frame--light .pf-logo img{width:155%;max-width:none}
+  .portrait-frame .pf-tag{padding:.85rem 1.1rem}
+  .portrait-frame .pf-tag strong{font-size:1rem}
   .field-row{grid-template-columns:1fr}
   .cred-grid{grid-template-columns:1fr;gap:2rem}
-  .footer-top{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
   .steps{grid-template-columns:1fr}
-  .step{border-right:none;border-bottom:1px solid var(--line-cream)}
+  .step{border-right:none;border-bottom:1px solid var(--line-cream);padding:2rem 1.5rem}
   .practice-item{grid-template-columns:50px 1fr auto;gap:1rem}
-  .form-card{padding:1.8rem}
-  .footer-bottom{flex-direction:column;align-items:flex-start}
-  .awards-slot,.awards-slot img{width:180px;height:80px}
-  .pa-section{padding:4.5rem 0}
+  .form-card{padding:1.5rem}
+  .form-card h3{font-size:1.35rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:1rem}
+  .footer-logo{width:100px}
+  .disclaimer{font-size:.7rem}
+  .pa-section{padding:4rem 0;overflow-x:hidden}
+  .pa-section .wrap{overflow-x:hidden}
   .pa-row,.pa-row.reverse{gap:2rem}
+  .pa-row > .pa-art,.pa-row > .pa-text{min-width:0;max-width:100%}
+  .pa-art-frame{min-height:260px;padding:1.35rem;max-width:100%;width:100%;margin:0}
+  .pa-text > p,.pa-points{max-width:100%}
+  .clients-grid{grid-template-columns:1fr;max-width:100%;width:100%;gap:1.25rem}
+  .clients-section{overflow-x:hidden}
+  .pa-slide h3{font-size:1.45rem}
+  .pa-slide .num{font-size:2.2rem}
+  .pa-carousel-controls{flex-wrap:wrap;gap:.65rem}
+  .pa-carousel-arrows{margin-left:auto}
+  .pa-carousel-dots{flex:1 1 100%;justify-content:center}
+  .quote-block blockquote{font-size:clamp(1.4rem,5.5vw,1.9rem)}
+  .cta-band{padding:4rem 0}
+  .cta-actions{flex-direction:column;align-items:stretch;width:100%}
+  .cta-actions .btn{justify-content:center}
+  .review-card{padding:1.35rem 1.2rem}
+  .breadcrumb{margin-bottom:1.4rem;font-size:.7rem}
+  .team-grid{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+  .pa-text > p{max-width:none}
+  .cta-band p{font-size:1rem}
+  .pa-slide{padding:1.5rem}
 }
 
 /* ---------- Practice Areas page (illustrated sections) ---------- */
@@ -677,12 +752,6 @@ h1,h2,h3,h4{
 @media (prefers-reduced-motion:reduce){
   .lineart path{stroke-dashoffset:0!important}
 }
-@media(max-width:1000px){
-  .pa-row,.pa-row.reverse{grid-template-columns:1fr;gap:2.5rem}
-  .pa-row.reverse .pa-art{order:0}
-  .pa-art-frame{aspect-ratio:11/8;max-width:520px;margin:0 auto;width:100%}
-  .clients-grid{grid-template-columns:1fr;max-width:360px}
-}
 
 /* ---------- Who We Work With ---------- */
 .clients-section{text-align:center}
@@ -729,4 +798,28 @@ a.review-card:hover{border-color:var(--brass-soft);box-shadow:var(--shadow);tran
 .reviews-embed iframe,.reviews-embed script + div{width:100%!important}
 @media(max-width:1000px){
   .reviews-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+}
+
+/* Practice areas + clients — must follow base rules to avoid cascade overrides */
+@media(max-width:1000px){
+  .pa-row,.pa-row.reverse{grid-template-columns:1fr;gap:2.5rem}
+  .pa-row > .pa-text{order:1}
+  .pa-row > .pa-art{order:2}
+  .pa-row.reverse .pa-art{order:2}
+  .pa-row > .pa-art,.pa-row > .pa-text{min-width:0;max-width:100%}
+  .pa-art-frame{max-width:100%;width:100%;margin:0;aspect-ratio:auto}
+  .pa-text > p,.pa-points{max-width:100%}
+  .pa-visual{min-width:0;max-width:100%}
+  .pa-visual-note{max-width:100%;word-wrap:break-word}
+  .clients-grid{grid-template-columns:1fr;max-width:100%;width:100%;gap:1.5rem}
+}
+@media(max-width:640px){
+  .pa-section{overflow-x:hidden}
+  .pa-section .wrap{overflow-x:hidden}
+  .clients-section{overflow-x:hidden}
+  .clients-section .wrap{overflow-x:hidden}
+  .pa-art-frame{min-height:240px;padding:1.15rem}
+  .pa-visual-path strong{font-size:1.05rem}
+  .pa-visual-path p{font-size:.82rem}
+  .pa-visual-note{font-size:.8rem;padding:.85rem}
 }
