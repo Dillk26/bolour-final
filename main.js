@@ -1,5 +1,8 @@
 /* Bolour Law — shared interactions */
 (function(){
+  // Formspree endpoint — replace YOUR_FORM_ID after creating account (see SEO-TODO.md)
+  var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
   // Header shrink on scroll
   var header = document.getElementById('header');
   if(header){
@@ -74,7 +77,7 @@
     track.appendChild(tailClone);
 
     var slides = track.querySelectorAll('.pa-slide');
-    var index = 1; /* real slides are index 1…count; 0 and count+1 are loop clones */
+    var index = 1;
     var lastCloneIndex = count + 1;
 
     function logical(i){
@@ -187,9 +190,13 @@
     lineArts.forEach(function(el){ el.classList.add('draw'); });
   }
 
-  // Contact form (front-end only demo)
+  // Contact form — Formspree
   var form = document.getElementById('contactForm');
   if(form){
+    var success = document.getElementById('formSuccess');
+    var error = document.getElementById('formError');
+    var submitBtn = form.querySelector('[type="submit"]');
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var ok = true;
@@ -198,9 +205,43 @@
         else { f.style.borderColor = ''; }
       });
       if(!ok) return;
-      var success = document.getElementById('formSuccess');
-      if(success){ success.classList.add('show'); success.scrollIntoView({behavior:'smooth',block:'center'}); }
-      form.reset();
+
+      if(FORM_ENDPOINT.indexOf('YOUR_FORM_ID') !== -1){
+        if(error){
+          error.textContent = 'Form is not yet connected. Please call (310) 853-8558 or email rebecca@bolourlaw.com.';
+          error.classList.add('show');
+        }
+        return;
+      }
+
+      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      if(error) error.classList.remove('show');
+
+      var data = new FormData(form);
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(function(res){
+        if(res.ok){
+          if(success){ success.classList.add('show'); success.scrollIntoView({behavior:'smooth',block:'center'}); }
+          form.reset();
+        } else {
+          return res.json().then(function(body){
+            throw new Error(body.error || 'Submission failed');
+          });
+        }
+      }).catch(function(){
+        if(error){
+          error.textContent = 'Something went wrong. Please call (310) 853-8558 or email rebecca@bolourlaw.com.';
+          error.classList.add('show');
+        }
+      }).finally(function(){
+        if(submitBtn){
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Send Message <span class="arr">→</span>';
+        }
+      });
     });
   }
 })();
