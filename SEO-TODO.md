@@ -4,16 +4,18 @@ Items that cannot be completed in code alone. Check off as each is done.
 
 ## Launch cutover (Task 5)
 
-1. **DNS:** `www` CNAME → `dillk26.github.io`; apex A/ALIAS records → GitHub Pages so `bolourlaw.com` redirects to `www`.
-2. **Add `CNAME` file** containing `www.bolourlaw.com` only at launch; enable **Enforce HTTPS** in GitHub Pages settings once the certificate issues.
-3. **Remove sitewide `noindex, nofollow`** meta and switch every page to `index, follow`.
-4. Confirm canonicals, sitemap, schema, and OG URLs all read `https://www.bolourlaw.com/...` and match live URLs.
-5. Verify production domain in **Google Search Console**, submit `sitemap.xml`, request indexing for homepage and priority service pages.
-6. Check `site:dillk26.github.io` — if any dev URLs were indexed, add stubs with canonical + meta-refresh to production.
+1. ~~**DNS:** `www` CNAME → `dillk26.github.io`; apex A/ALIAS → GitHub Pages~~ — **done by client**
+2. ~~**Add `CNAME` file** containing `www.bolourlaw.com`~~ — **done**
+3. ~~**Remove sitewide `noindex, nofollow`** → `index, follow`~~ — **done**
+4. ~~Clean folder URLs (no `.html`) + redirect stubs~~ — **done**
+5. Confirm canonicals, sitemap, schema, and OG URLs match live URLs on `https://www.bolourlaw.com/...`
+6. Enable **Enforce HTTPS** in GitHub Pages settings if not already on.
+7. Verify production domain in **Google Search Console**, submit `sitemap.xml`, request indexing for homepage and priority service pages.
+8. Check `site:dillk26.github.io` — if any dev URLs were indexed, they should canonical to production.
 
 ## Accounts & integrations
 
-- [ ] Create **Formspree** account and replace `YOUR_FORM_ID` in `main.js` with the real form endpoint; confirm submissions reach rebecca@bolourlaw.com.
+- [x] Create **Formspree** account — endpoint `mnjeadjq` wired in `main.js`
 - [ ] Verify domain in **Google Search Console** and submit sitemap.
 - [ ] Add site to **Bing Webmaster Tools**.
 - [ ] Set up **GA4** and add tracking snippet when property ID is available.

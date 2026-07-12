@@ -2,6 +2,15 @@
 
 Record of SEO-related changes. Update when editing shared blocks (header, footer, NAP, disclaimer, CTA).
 
+## 2026-07-12 — Launch cutover + clean URLs
+
+- Added `CNAME` → `www.bolourlaw.com`
+- Flipped public pages from `noindex, nofollow` → `index, follow`
+- Migrated flat pages to folder URLs: `/about/`, `/team/`, `/contact/`, `/privacy/`, `/terms/`
+- Left redirect stubs at old `.html` paths (canonical + meta-refresh)
+- Updated sitemap, internal links, and OG/canonical URLs to trailing-slash folder style
+- Draft pages (`index2.html`, `practice-areas-preview.html`) remain `noindex`
+
 ## 2026-07-11 — Initial SEO overhaul
 
 ### Infrastructure
